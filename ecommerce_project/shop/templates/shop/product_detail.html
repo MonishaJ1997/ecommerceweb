@@ -1,0 +1,11 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>{{ object.name }}</h2>
+<img src="{{ object.image.url }}" alt="{{ object.name }}" width="200">
+<p>Price: ${{ object.price }}</p>
+<p>Stock: {{ object.stock }}</p>
+{% if user.is_authenticated and object.stock > 0 %}
+    <a href="{% url 'cart-add' object.pk %}">Add to Cart</a>
+{% endif %}
+<a href="{% url 'product-list' %}">Back to Products</a>
+{% endblock %}

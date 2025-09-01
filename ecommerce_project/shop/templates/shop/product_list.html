@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h1>Product List</h1>
+
+{% if products %}
+  <ul>
+    {% for product in products %}
+      <li>
+        {{ product.name }} - ₹{{ product.price }}
+        {% if user.is_staff %}
+          | <a href="{% url 'product-edit' product.pk %}">Edit</a>
+          | <a href="{% url 'product-delete' product.pk %}">Delete</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No products available.</p>
+{% endif %}
+
+{% if user.is_staff %}
+  <a href="{% url 'product-add' %}" class="btn btn-success">Add Product</a>
+{% endif %}
+{% endblock %}
